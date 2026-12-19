@@ -3,6 +3,8 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const connectDB = require("../config/db");
 const Aisle = require("../models/Aisle");
+const products=require("./seed-products");
+const Product=require("../models/Product");
 
 const aisles = [
   {
@@ -54,6 +56,31 @@ async function seed(){
         await Aisle.insertMany(aisles);
 
         console.log(`Seeded ${aisles.length} aisles`);
+
+                await Product.deleteMany({});
+
+        const savedAisles = await Aisle.find();
+        const idByCode = {};
+        savedAisles.forEach((aisle) => {
+            idByCode[aisle.code] = aisle._id;
+        });
+
+        const docs = products.map((p) => ({
+            name: p.name,
+            brand: p.brand,
+            category: p.category,
+            barcode: p.barcode,
+            aisle: idByCode[p.aisleCode],
+            price: p.price,
+            stock: {
+                status: p.stockStatus,
+                quantity: p.stockQuantity,
+                updatedAt: new Date(Date.now() - p.stockAgeHours * 60 * 60 * 1000),
+            },
+        }));
+
+        await Product.insertMany(docs);
+        console.log(`Seeded ${docs.length} products`);
 
     }catch(err){
         console.error("Seeding Failed : ", err.message);
