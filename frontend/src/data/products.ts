@@ -1,0 +1,107 @@
+
+export type StockStatus = "in_stock" | "low_stock" | "out_of_stock";
+
+export type Product = {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  unit: string;
+  image: string;
+  stock: StockStatus;
+  description: string;
+};
+
+export const products: Product[] = [
+  {
+    id: 1,
+    name: "Royal Gala Apples",
+    category: "Fruits",
+    price: 120,
+    unit: "1 kg",
+    image: "/images/products/apple.jpg",
+    stock: "in_stock",
+    description: "Crisp, naturally sweet apples, perfect for snacking and everyday meals.",
+  },
+  {
+    id: 2,
+    name: "Fresh Bananas",
+    category: "Fruits",
+    price: 60,
+    unit: "1 dozen",
+    image: "/images/products/banana.jpg",
+    stock: "low_stock",
+    description: "Fresh and naturally sweet bananas, ideal for breakfast and smoothies.",
+  },
+  {
+    id: 3,
+    name: "Farm Fresh Milk",
+    category: "Dairy",
+    price: 32,
+    unit: "500 ml",
+    image: "/images/products/milk.jpg",
+    stock: "in_stock",
+    description: "Everyday dairy essential for tea, coffee, cereal and more.",
+  },
+  {
+    id: 4,
+    name: "Artisan Brown Bread",
+    category: "Bakery",
+    price: 45,
+    unit: "1 pack",
+    image: "/images/products/bread.jpg",
+    stock: "out_of_stock",
+    description: "Soft brown bread for sandwiches, toast and quick meals.",
+  },
+  {
+    id: 5,
+    name: "Organic Tomatoes",
+    category: "Vegetables",
+    price: 40,
+    unit: "1 kg",
+    image: "/images/products/tomato.jpg",
+    stock: "in_stock",
+    description: "Fresh tomatoes for salads, curries and everyday cooking.",
+  },
+  {
+    id: 6,
+    name: "Creamy Cheese",
+    category: "Dairy",
+    price: 110,
+    unit: "200 g",
+    image: "/images/products/cheese.jpg",
+    stock: "low_stock",
+    description: "Creamy cheese for sandwiches, snacks and your favourite recipes.",
+  },
+  {
+    id: 7,
+    name: "Fresh Carrots",
+    category: "Vegetables",
+    price: 50,
+    unit: "1 kg",
+    image: "/images/products/carrots.jpg",
+    stock: "in_stock",
+    description: "Fresh, crunchy carrots for salads, cooking and healthy snacks.",
+  },
+  {
+    id: 8,
+    name: "Butter Croissants",
+    category: "Bakery",
+    price: 90,
+    unit: "2 pieces",
+    image: "/images/products/croissants.jpg",
+    stock: "in_stock",
+    description: "Flaky, buttery croissants for a delightful breakfast or snack.",
+  },
+];
+
+export function getStockLabel(stock: StockStatus) {
+  switch (stock) {
+    case "in_stock":
+      return "In stock";
+    case "low_stock":
+      return "Low stock";
+    case "out_of_stock":
+      return "Out of stock";
+  }
+}

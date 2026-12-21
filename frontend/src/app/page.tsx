@@ -1,31 +1,10 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import Image from "next/image";
-
-type StockStatus = "in_stock" | "low_stock" | "out_of_stock";
-
-type Product = {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  unit: string;
-  image: string;
-  stock: StockStatus;
-};
-
-const products: Product[] = [
-  { id: 1, name: "Royal Gala Apples", category: "Fruits", price: 120, unit: "1 kg", image: "/images/products/apple.jpg", stock: "in_stock" },
-  { id: 2, name: "Fresh Bananas", category: "Fruits", price: 60, unit: "1 dozen", image: "/images/products/banana.jpg", stock: "low_stock" },
-  { id: 3, name: "Farm Fresh Milk", category: "Dairy", price: 32, unit: "500 ml", image: "/images/products/milk.jpg", stock: "in_stock" },
-  { id: 4, name: "Artisan Brown Bread", category: "Bakery", price: 45, unit: "1 pack", image: "/images/products/bread.jpg", stock: "out_of_stock" },
-  { id: 5, name: "Organic Tomatoes", category: "Vegetables", price: 40, unit: "1 kg", image: "/images/products/tomato.jpg", stock: "in_stock" },
-  { id: 6, name: "Creamy Cheese", category: "Dairy", price: 110, unit: "200 g", image: "/images/products/cheese.jpg", stock: "low_stock" },
-  { id: 7, name: "Fresh Carrots", category: "Vegetables", price: 50, unit: "1 kg", image: "/images/products/carrots.jpg", stock: "in_stock" },
-  { id: 8, name: "Butter Croissants", category: "Bakery", price: 90, unit: "2 pieces", image: "/images/products/croissants.jpg", stock: "in_stock" },
-];
+import { products, getStockLabel } from "@/data/products";
 
 const categories = [
   { name: "All", emoji: "✦" },
@@ -34,17 +13,6 @@ const categories = [
   { name: "Dairy", emoji: "🥛" },
   { name: "Bakery", emoji: "🥖" },
 ];
-
-function getStockLabel(stock: StockStatus) {
-  switch (stock) {
-    case "in_stock":
-      return "In stock";
-    case "low_stock":
-      return "Low stock";
-    case "out_of_stock":
-      return "Out of stock";
-  }
-}
 
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -69,9 +37,9 @@ export default function Home() {
       {/* NAVIGATION */}
       <header className="sticky top-0 z-20 border-b border-[#E8E8DE] bg-[#F8F7F2]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="/" className="text-2xl font-bold tracking-tight text-[#214B35]">
-            fresh<span className="text-[#A3B58B]">mart.</span>
-          </a>
+          <Link href="/" className="text-2xl font-bold tracking-tight text-[#214B35]">
+          fresh<span className="text-[#A3B58B]">mart.</span>
+          </Link>
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-[#687568] md:flex">
             <a href="#home" className="hover:text-[#214B35]">Home</a>
@@ -265,6 +233,13 @@ export default function Home() {
                     {product.name}
                   </h3>
                   <p className="mt-1 text-xs text-[#9AA397]">{product.unit}</p>
+
+                  <Link
+                  href={`/products/${product.id}`}
+                  className="mt-3 inline-block text-xs font-semibold text-[#214B35] underline underline-offset-4 hover:text-[#66815D]"
+                  >
+                    View details →
+                  </Link>
 
                   <p
                     className={`mt-4 text-xs font-semibold ${

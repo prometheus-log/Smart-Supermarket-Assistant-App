@@ -1,0 +1,152 @@
+
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { products, getStockLabel } from "@/data/products";
+
+export default function ProductDetailsPage() {
+  const params = useParams();
+  const productId = Number(params.id);
+
+  const product = products.find((item) => item.id === productId);
+  const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
+
+  if (!product) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#F8F7F2] px-6 text-center">
+        <p className="text-5xl">🔎</p>
+        <h1 className="mt-5 text-2xl font-semibold text-[#214B35]">
+          Product not found
+        </h1>
+        <p className="mt-2 text-sm text-[#849083]">
+          This product may no longer be available.
+        </p>
+        <Link
+          href="/"
+          className="mt-6 rounded-full bg-[#214B35] px-6 py-3 text-sm font-semibold text-white"
+        >
+          Back to shopping
+        </Link>
+      </main>
+    );
+  }
+
+  const isAvailable = product.stock !== "out_of_stock";
+
+  return (
+    <main className="min-h-screen bg-[#F8F7F2] text-[#24352A]">
+      <header className="border-b border-[#E8E8DE] bg-white/80 px-6 py-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between">
+          <Link href="/" className="text-2xl font-bold text-[#214B35]">
+            fresh<span className="text-[#A3B58B]">mart.</span>
+          </Link>
+
+          <Link
+            href="/"
+            className="text-sm font-semibold text-[#687568] hover:text-[#214B35]"
+          >
+            ← Back to shopping
+          </Link>
+        </div>
+      </header>
+
+      <section className="mx-auto max-w-7xl px-6 py-12">
+        <div className="grid gap-12 md:grid-cols-2 md:items-center">
+          <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-[#E8EDDF]">
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+
+          <div className="py-4">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#84927C]">
+              {product.category}
+            </p>
+
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#214B35] md:text-5xl">
+              {product.name}
+            </h1>
+
+            <p className="mt-3 text-sm text-[#849083]">
+              {product.unit}
+            </p>
+
+            <p className="mt-7 text-3xl font-bold text-[#214B35]">
+              ₹{product.price}
+            </p>
+
+            <p className="mt-7 leading-7 text-[#687568]">
+              {product.description}
+            </p>
+
+            <div
+              className={`mt-7 inline-flex rounded-full px-4 py-2 text-xs font-semibold ${
+                product.stock === "in_stock"
+                  ? "bg-[#E6F0E4] text-[#56805B]"
+                  : product.stock === "low_stock"
+                    ? "bg-[#F8EEDB] text-[#A8752D]"
+                    : "bg-[#F8E5E2] text-[#B45E56]"
+              }`}
+            >
+              ● {getStockLabel(product.stock)}
+            </div>
+
+            {isAvailable && (
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="flex items-center rounded-full border border-[#DDE3D7] bg-white">
+                  <button
+                    onClick={() =>
+                      setQuantity((current) => Math.max(1, current - 1))
+                    }
+                    className="px-5 py-3 text-lg"
+                    aria-label="Decrease quantity"
+                  >
+                    −
+                  </button>
+
+                  <span className="min-w-8 text-center text-sm font-semibold">
+                    {quantity}
+                  </span>
+
+                  <button
+                    onClick={() => setQuantity((current) => current + 1)}
+                    className="px-5 py-3 text-lg"
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  onClick={() => setAdded(true)}
+                  className="rounded-full bg-[#214B35] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#173725]"
+                >
+                  Add to basket · ₹{product.price * quantity}
+                </button>
+              </div>
+            )}
+
+            {added && (
+              <p className="mt-4 text-sm font-medium text-[#56805B]">
+                ✓ Added to basket! (Demo interaction)
+              </p>
+            )}
+
+            <p className="mt-8 border-t border-[#E8E8DE] pt-6 text-xs leading-6 text-[#9AA397]">
+              FreshMart · Smart shopping starts here.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
