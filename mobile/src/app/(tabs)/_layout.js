@@ -1,19 +1,17 @@
-import { View, Text, StyleSheet } from 'react-native';
 
-export default function HomeScreen() {
+import { View, StyleSheet } from 'react-native';
+import { Slot } from 'expo-router';
+import NavigationMenu from '../../components/NavigationMenu';
+import { useTheme } from '../../context/ThemeContext';
+
+export default function TabLayout() {
+  const { appearance, setAppearance, isDark, colors } = useTheme();
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        Smart Supermarket
-      </Text>
-
-      <Text style={styles.subtitle}>
-        Your smarter way to shop.
-      </Text>
-
-      <Text style={styles.message}>
-        Welcome! Let's make shopping easier.
-      </Text>
+      <NavigationMenu />
+      <View style={styles.content}>
+        <Slot />
+      </View>
     </View>
   );
 }
@@ -21,24 +19,9 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
+    backgroundColor: '#FFFFFF',
   },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#1E293B',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#64748B',
-    marginTop: 8,
-  },
-  message: {
-    fontSize: 15,
-    color: '#334155',
-    marginTop: 24,
+  content: {
+    flex: 1,
   },
 });
