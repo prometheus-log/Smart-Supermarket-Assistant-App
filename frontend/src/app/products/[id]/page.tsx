@@ -1,6 +1,7 @@
 
 "use client";
 
+import { aisles } from "@/data/aisles";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,6 +37,10 @@ export default function ProductDetailsPage() {
   }
 
   const isAvailable = product.stock !== "out_of_stock";
+
+  const productAisle = aisles.find(
+  (aisle) => aisle.code === product.aisleCode
+  );
 
   return (
     <main className="min-h-screen bg-[#F8F7F2] text-[#24352A]">
@@ -99,6 +104,32 @@ export default function ProductDetailsPage() {
             >
               ● {getStockLabel(product.stock)}
             </div>
+
+            {productAisle && (
+              <div className="mt-5 rounded-2xl border border-[#DDE3D7] bg-white p-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#84927C]">
+                  Find in store
+                </p>
+                
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <div>
+                    <h3 className="font-semibold text-[#214B35]">
+                      {productAisle.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-[#849083]">
+                        Located in aisle {productAisle.code}
+                      </p>
+                      </div>
+                      
+                      <Link
+                      href={`/aisles?aisle=${productAisle.code}`}
+                      className="shrink-0 rounded-full bg-[#214B35] px-5 py-3 text-xs font-semibold text-white hover:bg-[#173725]"
+                      >
+                        View aisle →
+                        </Link>
+                      </div>
+                    </div>
+                  )}
 
             {isAvailable && (
               <div className="mt-8 flex flex-wrap items-center gap-4">

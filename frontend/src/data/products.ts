@@ -10,6 +10,7 @@ export type Product = {
   image: string;
   stock: StockStatus;
   description: string;
+  aisleCode: string;
 };
 
 export const products: Product[] = [
@@ -22,6 +23,7 @@ export const products: Product[] = [
     image: "/images/products/apple.jpg",
     stock: "in_stock",
     description: "Crisp, naturally sweet apples, perfect for snacking and everyday meals.",
+    aisleCode: "A1",
   },
   {
     id: 2,
@@ -32,6 +34,7 @@ export const products: Product[] = [
     image: "/images/products/banana.jpg",
     stock: "low_stock",
     description: "Fresh and naturally sweet bananas, ideal for breakfast and smoothies.",
+    aisleCode: "A1",
   },
   {
     id: 3,
@@ -42,6 +45,7 @@ export const products: Product[] = [
     image: "/images/products/milk.jpg",
     stock: "in_stock",
     description: "Everyday dairy essential for tea, coffee, cereal and more.",
+    aisleCode: "A2",
   },
   {
     id: 4,
@@ -52,6 +56,7 @@ export const products: Product[] = [
     image: "/images/products/bread.jpg",
     stock: "out_of_stock",
     description: "Soft brown bread for sandwiches, toast and quick meals.",
+    aisleCode: "A3",
   },
   {
     id: 5,
@@ -62,6 +67,7 @@ export const products: Product[] = [
     image: "/images/products/tomato.jpg",
     stock: "in_stock",
     description: "Fresh tomatoes for salads, curries and everyday cooking.",
+    aisleCode: "A1",
   },
   {
     id: 6,
@@ -72,6 +78,7 @@ export const products: Product[] = [
     image: "/images/products/cheese.jpg",
     stock: "low_stock",
     description: "Creamy cheese for sandwiches, snacks and your favourite recipes.",
+    aisleCode: "A2",
   },
   {
     id: 7,
@@ -82,6 +89,7 @@ export const products: Product[] = [
     image: "/images/products/carrots.jpg",
     stock: "in_stock",
     description: "Fresh, crunchy carrots for salads, cooking and healthy snacks.",
+    aisleCode: "A1",
   },
   {
     id: 8,
@@ -92,6 +100,7 @@ export const products: Product[] = [
     image: "/images/products/croissants.jpg",
     stock: "in_stock",
     description: "Flaky, buttery croissants for a delightful breakfast or snack.",
+    aisleCode: "A3",
   },
 ];
 

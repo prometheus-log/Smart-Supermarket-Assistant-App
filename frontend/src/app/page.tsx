@@ -20,17 +20,18 @@ export default function Home() {
   const [basketCount, setBasketCount] = useState(0);
 
   const filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+  const searchTerm = search.trim().toLowerCase();
 
-    const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+  const matchesSearch =
+    product.name.toLowerCase().includes(searchTerm) ||
+    product.category.toLowerCase().includes(searchTerm);
 
-    return matchesSearch && matchesCategory;
-  });
+  const matchesCategory =
+    selectedCategory === "All" ||
+    product.category === selectedCategory;
 
+  return matchesSearch && matchesCategory;
+});
   return (
     <main className="min-h-screen bg-[#F8F7F2] text-[#24352A]">
 
@@ -45,6 +46,12 @@ export default function Home() {
             <a href="#home" className="hover:text-[#214B35]">Home</a>
             <a href="#categories" className="hover:text-[#214B35]">Categories</a>
             <a href="#products" className="hover:text-[#214B35]">Shop</a>
+            <Link href="/aisles" className="hover:text-[#214B35]">
+  Find Aisles
+</Link>
+<Link href="/shopping-list" className="hover:text-[#214B35]">
+  My Lists
+</Link>
           </nav>
 
           <button
@@ -155,15 +162,26 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="w-full md:max-w-sm">
-            <input
-              type="text"
-              placeholder="Search your favourites..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              className="w-full rounded-full border border-[#E4E5DA] bg-white px-6 py-3 text-sm outline-none transition placeholder:text-[#A1AA9D] focus:border-[#78936D] focus:ring-2 focus:ring-[#78936D]/10"
-            />
-          </div>
+          <div className="relative w-full md:max-w-sm">
+  <input
+    type="search"
+    placeholder="Search products or categories..."
+    value={search}
+    onChange={(event) => setSearch(event.target.value)}
+    className="w-full rounded-full border border-[#E4E5DA] bg-white px-6 py-3 pr-12 text-sm outline-none transition placeholder:text-[#A1AA9D] focus:border-[#78936D] focus:ring-2 focus:ring-[#78936D]/10"
+  />
+
+  {search && (
+    <button
+      type="button"
+      onClick={() => setSearch("")}
+      aria-label="Clear search"
+      className="absolute right-5 top-1/2 -translate-y-1/2 text-lg text-[#849083] hover:text-[#214B35]"
+    >
+      ×
+    </button>
+  )}
+</div>
         </div>
 
         <div className="mb-7 flex flex-wrap gap-2">
