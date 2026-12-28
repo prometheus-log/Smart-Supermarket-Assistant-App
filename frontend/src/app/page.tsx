@@ -3,8 +3,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { addToBasket, useBasket } from "@/lib/basket-store";
 import Image from "next/image";
 import { products, getStockLabel } from "@/data/products";
+import { useRouter } from "next/navigation";
+import {
+  getActiveOffer,
+  getDiscountedPrice,
+} from "@/data/offers";
 
 const categories = [
   { name: "All", emoji: "✦" },
@@ -17,7 +23,14 @@ const categories = [
 export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [basketCount, setBasketCount] = useState(0);
+  const [toastMessage, setToastMessage] = useState("");
+  const basket = useBasket();
+  const router = useRouter();
+
+const basketCount = basket.reduce(
+  (total, item) => total + item.quantity,
+  0
+);
 
   const filteredProducts = products.filter((product) => {
   const searchTerm = search.trim().toLowerCase();
@@ -55,9 +68,7 @@ export default function Home() {
           </nav>
 
           <button
-            onClick={() =>
-              document.getElementById("products")?.scrollIntoView({ behavior: "smooth" })
-            }
+            onClick={() => router.push("/basket")}
             className="rounded-full bg-[#214B35] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#173725]"
           >
             🛒 Basket ({basketCount})
@@ -228,7 +239,14 @@ export default function Home() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product) => {
+  const offer = getActiveOffer(product.id);
+
+  const discountedPrice = offer
+    ? getDiscountedPrice(product.price, offer.discountPercentage)
+    : product.price;
+
+  return (
               <article
                 key={product.id}
                 className="group overflow-hidden rounded-3xl border border-[#EBEBE2] bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#344637]/5"
@@ -273,11 +291,34 @@ export default function Home() {
                   </p>
 
                   <div className="mt-4 flex items-center justify-between border-t border-[#F0F0E9] pt-4">
-                    <p className="text-lg font-bold text-[#214B35]">
-                      ₹{product.price}
-                    </p>
+                    <div>
+  {offer ? (
+    <>
+      <p className="text-lg font-bold text-[#214B35]">
+        ₹{discountedPrice.toFixed(2)}
+      </p>
+      <p className="text-xs text-gray-400 line-through">
+        ₹{product.price.toFixed(2)}
+      </p>
+      <span className="mt-1 inline-block rounded-full bg-red-100 px-2 py-1 text-xs font-bold text-red-600">
+        {offer.discountPercentage}% OFF
+      </span>
+    </>
+  ) : (
+    <p className="text-lg font-bold text-[#214B35]">
+      ₹{product.price}
+    </p>
+  )}
+</div>
                     <button
-                      onClick={() => setBasketCount((count) => count + 1)}
+                      onClick={() => {
+  addToBasket(product);
+  setToastMessage(`${product.name} added to basket!`);
+
+  setTimeout(() => {
+    setToastMessage("");
+  }, 2500);
+}}
                       disabled={product.stock === "out_of_stock"}
                       className="rounded-full bg-[#214B35] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#173725] disabled:cursor-not-allowed disabled:bg-[#D8DDD5]"
                     >
@@ -286,7 +327,8 @@ export default function Home() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+})}
           </div>
         )}
       </section>
@@ -303,6 +345,16 @@ export default function Home() {
           © 2026 FreshMart. Smart shopping starts here.
         </p>
       </footer>
+
+      {toastMessage && (
+  <div
+    role="status"
+    className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl bg-[#214B35] px-6 py-4 text-sm font-semibold text-white shadow-xl"
+  >
+    <span className="text-lg">✓</span>
+    {toastMessage}
+  </div>
+)}
     </main>
   );
 }

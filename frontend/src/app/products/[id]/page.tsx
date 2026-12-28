@@ -7,6 +7,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { products, getStockLabel } from "@/data/products";
+import { addToBasket } from "@/lib/basket-store";
+import {
+  getActiveOffer,
+  getDiscountedPrice,
+} from "@/data/offers";
 
 export default function ProductDetailsPage() {
   const params = useParams();
@@ -14,8 +19,8 @@ export default function ProductDetailsPage() {
 
   const product = products.find((item) => item.id === productId);
   const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState(false);
-
+  const [toastMessage, setToastMessage] = useState("");
+  
   if (!product) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center bg-[#F8F7F2] px-6 text-center">
@@ -37,6 +42,11 @@ export default function ProductDetailsPage() {
   }
 
   const isAvailable = product.stock !== "out_of_stock";
+  const offer = getActiveOffer(product.id);
+
+const discountedPrice = offer
+  ? getDiscountedPrice(product.price, offer.discountPercentage)
+  : product.price;
 
   const productAisle = aisles.find(
   (aisle) => aisle.code === product.aisleCode
@@ -85,9 +95,23 @@ export default function ProductDetailsPage() {
               {product.unit}
             </p>
 
-            <p className="mt-7 text-3xl font-bold text-[#214B35]">
-              ₹{product.price}
-            </p>
+            <div className="mt-7">
+  <p className="text-3xl font-bold text-[#214B35]">
+    ₹{discountedPrice.toFixed(2)}
+  </p>
+
+  {offer && (
+    <div className="mt-2 flex items-center gap-3">
+      <span className="text-sm text-gray-400 line-through">
+        ₹{product.price.toFixed(2)}
+      </span>
+
+      <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-600">
+        {offer.discountPercentage}% OFF
+      </span>
+    </div>
+  )}
+</div>
 
             <p className="mt-7 leading-7 text-[#687568]">
               {product.description}
@@ -158,19 +182,21 @@ export default function ProductDetailsPage() {
                 </div>
 
                 <button
-                  onClick={() => setAdded(true)}
+                  onClick={() => {
+  addToBasket(product, quantity);
+  setToastMessage(`${quantity} × ${product.name} added to basket!`);
+
+  setTimeout(() => {
+    setToastMessage("");
+  }, 2500);
+}}
                   className="rounded-full bg-[#214B35] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#173725]"
                 >
-                  Add to basket · ₹{product.price * quantity}
+                  Add to basket · ₹{(discountedPrice * quantity).toFixed(2)}
                 </button>
               </div>
             )}
 
-            {added && (
-              <p className="mt-4 text-sm font-medium text-[#56805B]">
-                ✓ Added to basket! (Demo interaction)
-              </p>
-            )}
 
             <p className="mt-8 border-t border-[#E8E8DE] pt-6 text-xs leading-6 text-[#9AA397]">
               FreshMart · Smart shopping starts here.
@@ -178,6 +204,17 @@ export default function ProductDetailsPage() {
           </div>
         </div>
       </section>
+
+      {toastMessage && (
+  <div
+    role="status"
+    className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl bg-[#214B35] px-6 py-4 text-sm font-semibold text-white shadow-xl"
+  >
+    <span className="text-lg">✓</span>
+    {toastMessage}
+  </div>
+)}
+
     </main>
   );
 }
