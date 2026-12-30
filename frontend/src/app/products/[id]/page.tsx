@@ -2,7 +2,7 @@
 "use client";
 
 import { aisles } from "@/data/aisles";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -20,6 +20,20 @@ export default function ProductDetailsPage() {
   const product = products.find((item) => item.id === productId);
   const [quantity, setQuantity] = useState(1);
   const [toastMessage, setToastMessage] = useState("");
+  const [stockIsStale, setStockIsStale] = useState(false);
+
+useEffect(() => {
+  if (!product) return;
+
+  const timer = setTimeout(() => {
+    const updatedAt = new Date(product.stockUpdatedAt).getTime();
+    const twentyFourHours = 24 * 60 * 60 * 1000;
+
+    setStockIsStale(Date.now() - updatedAt > twentyFourHours);
+  }, 0);
+
+  return () => clearTimeout(timer);
+}, [product]);
   
   if (!product) {
     return (
@@ -128,6 +142,22 @@ const discountedPrice = offer
             >
               ● {getStockLabel(product.stock)}
             </div>
+            <div className="mt-3 text-sm">
+  {stockIsStale ? (
+    <p className="font-medium text-amber-700">
+      ⚠️ Stock information may be outdated.
+    </p>
+  ) : (
+    <p className="font-medium text-green-700">
+      ✓ Stock information recently updated.
+    </p>
+  )}
+
+  <p className="mt-1 text-xs text-[#849083]">
+    Last updated:{" "}
+    {new Date(product.stockUpdatedAt).toLocaleString("en-IN")}
+  </p>
+</div>
 
             {productAisle && (
               <div className="mt-5 rounded-2xl border border-[#DDE3D7] bg-white p-5">

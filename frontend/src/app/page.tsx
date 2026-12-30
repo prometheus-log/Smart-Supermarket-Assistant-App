@@ -58,9 +58,9 @@ const basketCount = basket.reduce(
           <nav className="hidden items-center gap-8 text-sm font-medium text-[#687568] md:flex">
             <a href="#home" className="hover:text-[#214B35]">Home</a>
             <a href="#categories" className="hover:text-[#214B35]">Categories</a>
-            <a href="#offers" className="hover:text-[#214B35]">
-              Offers
-            </a>
+            <Link href="/offers" className="hover:text-[#214B35]">
+            Offer
+            </Link>
             <a href="#products" className="hover:text-[#214B35]">Shop</a>
             <Link href="/aisles" className="hover:text-[#214B35]">
   Find Aisles

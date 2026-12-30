@@ -9,6 +9,7 @@ export type Product = {
   unit: string;
   image: string;
   stock: StockStatus;
+  stockUpdatedAt: string;
   description: string;
   aisleCode: string;
 };
@@ -22,6 +23,7 @@ export const products: Product[] = [
     unit: "1 kg",
     image: "/images/products/apple.jpg",
     stock: "in_stock",
+    stockUpdatedAt: "2026-12-30T10:00:00+05:30",
     description: "Crisp, naturally sweet apples, perfect for snacking and everyday meals.",
     aisleCode: "A1",
   },
@@ -33,6 +35,7 @@ export const products: Product[] = [
     unit: "1 dozen",
     image: "/images/products/banana.jpg",
     stock: "low_stock",
+    stockUpdatedAt: "2026-12-28T09:00:00+05:30",
     description: "Fresh and naturally sweet bananas, ideal for breakfast and smoothies.",
     aisleCode: "A1",
   },
@@ -44,6 +47,7 @@ export const products: Product[] = [
     unit: "500 ml",
     image: "/images/products/milk.jpg",
     stock: "in_stock",
+    stockUpdatedAt: "2026-12-30T12:00:00+05:30",
     description: "Everyday dairy essential for tea, coffee, cereal and more.",
     aisleCode: "A2",
   },
@@ -55,6 +59,7 @@ export const products: Product[] = [
     unit: "1 pack",
     image: "/images/products/bread.jpg",
     stock: "out_of_stock",
+    stockUpdatedAt: "2026-12-28T08:00:00+05:30",
     description: "Soft brown bread for sandwiches, toast and quick meals.",
     aisleCode: "A3",
   },
@@ -66,6 +71,7 @@ export const products: Product[] = [
     unit: "1 kg",
     image: "/images/products/tomato.jpg",
     stock: "in_stock",
+    stockUpdatedAt: "2026-12-30T11:00:00+05:30",
     description: "Fresh tomatoes for salads, curries and everyday cooking.",
     aisleCode: "A1",
   },
@@ -77,6 +83,7 @@ export const products: Product[] = [
     unit: "200 g",
     image: "/images/products/cheese.jpg",
     stock: "low_stock",
+    stockUpdatedAt: "2026-12-29T08:00:00+05:30",
     description: "Creamy cheese for sandwiches, snacks and your favourite recipes.",
     aisleCode: "A2",
   },
@@ -88,6 +95,7 @@ export const products: Product[] = [
     unit: "1 kg",
     image: "/images/products/carrots.jpg",
     stock: "in_stock",
+    stockUpdatedAt: "2026-12-30T09:00:00+05:30",
     description: "Fresh, crunchy carrots for salads, cooking and healthy snacks.",
     aisleCode: "A1",
   },
@@ -99,6 +107,7 @@ export const products: Product[] = [
     unit: "2 pieces",
     image: "/images/products/croissants.jpg",
     stock: "in_stock",
+    stockUpdatedAt: "2026-12-28T10:00:00+05:30",
     description: "Flaky, buttery croissants for a delightful breakfast or snack.",
     aisleCode: "A3",
   },
