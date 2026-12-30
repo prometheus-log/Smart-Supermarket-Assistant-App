@@ -58,6 +58,9 @@ const basketCount = basket.reduce(
           <nav className="hidden items-center gap-8 text-sm font-medium text-[#687568] md:flex">
             <a href="#home" className="hover:text-[#214B35]">Home</a>
             <a href="#categories" className="hover:text-[#214B35]">Categories</a>
+            <a href="#offers" className="hover:text-[#214B35]">
+              Offers
+            </a>
             <a href="#products" className="hover:text-[#214B35]">Shop</a>
             <Link href="/aisles" className="hover:text-[#214B35]">
   Find Aisles
@@ -124,6 +127,105 @@ const basketCount = basket.reduce(
 
   </div>
 </section>
+
+
+      {/* OFFERS & DEALS */}
+      <section
+        id="offers"
+        className="mx-auto max-w-7xl px-6 py-14"
+      >
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#84927C]">
+              A little extra happiness
+            </p>
+
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#214B35]">
+              Offers & Deals.
+            </h2>
+
+            <p className="mt-2 text-sm text-[#849083]">
+              Fresh picks, sweeter prices. Shop your favourites for less.
+            </p>
+          </div>
+
+          <Link
+            href="#products"
+            className="text-sm font-semibold text-[#214B35] underline underline-offset-4 hover:text-[#66815D]"
+          >
+            Explore all products →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products
+            .filter((product) => getActiveOffer(product.id))
+            .map((product) => {
+              const offer = getActiveOffer(product.id);
+
+              if (!offer) return null;
+
+              const discountedPrice = getDiscountedPrice(
+                product.price,
+                offer.discountPercentage
+              );
+
+              return (
+                <article
+                  key={product.id}
+                  className="group overflow-hidden rounded-3xl border border-[#EBEBE2] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#344637]/5"
+                >
+                  <div className="relative h-52 overflow-hidden bg-[#F2F4EC]">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition duration-300 group-hover:scale-105"
+                    />
+
+                    <span className="absolute left-4 top-4 rounded-full bg-[#D9534F] px-4 py-2 text-xs font-bold text-white shadow-sm">
+                      {offer.discountPercentage}% OFF
+                    </span>
+                  </div>
+
+                  <div className="p-5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#84927C]">
+                      {offer.title}
+                    </p>
+
+                    <h3 className="mt-2 text-lg font-semibold text-[#214B35]">
+                      {product.name}
+                    </h3>
+
+                    <p className="mt-1 text-sm text-[#849083]">
+                      {offer.description}
+                    </p>
+
+                    <div className="mt-5 flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xl font-bold text-[#214B35]">
+                          ₹{discountedPrice.toFixed(2)}
+                        </p>
+
+                        <p className="text-sm text-gray-400 line-through">
+                          ₹{product.price.toFixed(2)}
+                        </p>
+                      </div>
+
+                      <Link
+                        href={`/products/${product.id}`}
+                        className="rounded-full bg-[#214B35] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#173725]"
+                      >
+                        Grab offer →
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+        </div>
+      </section>
 
 
       {/* CATEGORIES */}
